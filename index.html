@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juan Arredondo | Pacto Histórico · Concejo de Pereira y Risaralda</title>
+<meta name="description" content="Juan Arredondo, político progresista de izquierda de Risaralda, Pacto Histórico y próximamente candidato al Concejo de Pereira. Dignidad, empleo juvenil, agua y participación ciudadana.">
+<meta name="keywords" content="Juan Arredondo, Pacto Histórico, Concejo de Pereira, político de izquierda, progresista Risaralda, damnificados Pereira, propuestas Pereira">
+<meta name="robots" content="index, follow">
+
+<!-- Vista previa al compartir en WhatsApp, Facebook, X o Telegram -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juan Arredondo | Pacto Histórico · Concejo de Pereira">
+<meta property="og:description" content="Liderazgo progresista de izquierda de Risaralda y próximamente candidato al Concejo de Pereira. Conoce las propuestas y súmate al cambio.">
+<meta property="og:locale" content="es_CO">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Leaflet CSS para Mapa Territorial Privado -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+    <!-- Configuración de Paleta Oficial: Azul Marino Mate + Bandera de Pereira -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navybase: '#152238',
+                        navycard: '#1E3150',
+                        navydeep: '#0F192A',
+                        pereirared: '#E03131',
+                        pereiraredhover: '#C92A2A',
+                        pereiragold: '#FACC15'
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #152238;
+            color: #F8FAFC;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+
+        /* Animación suave de aparición */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Composición diagonal limpia de la Bandera de Pereira detrás del retrato */
+        .pereira-flag-diagonal {
+            background: linear-gradient(155deg, #152238 0%, #152238 42%, #E03131 42.2%, #E03131 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .pereira-flag-diagonal::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: #FACC15;
+            clip-path: polygon(100% 18%, 22% 62%, 100% 92%);
+            z-index: 1;
+        }
+
+        /* Estilo oscuro para popups de Leaflet en el panel privado */
+        .leaflet-container {
+            background: #0F192A !important;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+        }
+        .leaflet-popup-content-wrapper,
+        .leaflet-popup-tip {
+            background: #1E3150 !important;
+            color: #F8FAFC !important;
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            border-radius: 12px !important;
+        }
+    </style>
+</head>
+<body class="bg-navybase text-slate-100 antialiased overflow-x-hidden selection:bg-pereirared selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. NAVBAR LIMPIO CON EMBLEMA DE GORRO FRIGIO Y BOTÓN PÍLDORA ROJO     -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-navybase/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotipo SVG Gorro Frigio + Identidad -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-navycard border border-pereiragold/40 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                        <!-- SVG Emblema Gorro Frigio (Símbolo de la Bandera de Pereira) -->
+                        <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <!-- Asta dorada -->
+                            <rect x="29" y="38" width="6" height="20" rx="2" fill="#FACC15"/>
+                            <!-- Cuerpo del gorro frigio en rojo pereirano -->
+                            <path d="M16 41C16 25 23 11 35 11C41 11 45 15 44 20C43 24 38 24 37 21C36 27 48 31 48 41C48 43 45 45 32 45C19 45 16 43 16 41Z" fill="#E03131" stroke="#FACC15" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Doblez inferior del gorro -->
+                            <path d="M17 39C22 41 42 41 47 39" stroke="#FACC15" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-white font-extrabold text-base sm:text-lg tracking-wide uppercase">
+                            JUAN ARREDONDO <span class="text-pereiragold">PEREIRA</span>
+                        </span>
+                        <span class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-300">
+                            LA VOZ DE LOS DAMNIFICADOS DE PEREIRA
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Navegación Escritorio -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
+                    <a href="#propuestas" class="hover:text-pereiragold transition">Propuestas</a>
+                    <a href="#historia" class="hover:text-pereiragold transition">Historia</a>
+                    <a href="#valores" class="hover:text-pereiragold transition">Valores</a>
+                    <a href="#agenda" class="hover:text-pereiragold transition">Agenda</a>
+                    <a href="#territorios" class="hover:text-pereiragold transition">Territorios</a>
+                </nav>
+
+                <!-- Iconos Sociales Circulares Blancos + Botón Rojo Píldora -->
+<div class="hidden md:flex items-center gap-2.5 flex-wrap">
+    <a href="https://www.instagram.com/juanelmestizo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-8 h-8 rounded-full bg-white text-navybase hover:bg-pereiragold transition flex items-center justify-center text-xs">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <a href="https://www.facebook.com/juanelmestizo/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="w-8 h-8 rounded-full bg-white text-navybase hover:bg-pereiragold transition flex items-center justify-center text-xs">
+        <i class="fa-brands fa-facebook-f"></i>
+    </a>
+    <a href="https://www.tiktok.com/@juanelmestizo" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" class="w-8 h-8 rounded-full bg-white text-navybase hover:bg-pereiragold transition flex items-center justify-center text-xs">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+    <a href="https://x.com/elmestizojuan" target="_blank" rel="noopener noreferrer" aria-label="X" title="X" class="w-8 h-8 rounded-full bg-white text-navybase hover:bg-pereiragold transition flex items-center justify-center text-xs">
+        <i class="fa-brands fa-x-twitter"></i>
+    </a>
+    <a href="https://www.youtube.com/@juanelmestizo" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="w-8 h-8 rounded-full bg-white text-navybase hover:bg-pereiragold transition flex items-center justify-center text-xs">
+        <i class="fa-brands fa-youtube"></i>
+    </a>
+    <a href="https://www.threads.net/@juanelmestizo" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads" class="w-8 h-8 rounded-full bg-white text-navybase hover:bg-pereiragold transition flex items-center justify-center">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.598.024 12.177 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.609-4.79v-.019c-.027-2.4-1.307-3.877-3.606-4.16-.277 1.429-.75 2.617-1.416 3.553-.908 1.277-2.167 1.983-3.743 2.098-1.464.107-2.859-.356-3.927-1.303-.94-.835-1.474-1.976-1.503-3.214-.03-1.275.475-2.46 1.422-3.337.902-.835 2.13-1.31 3.457-1.338 1.158-.024 2.24.132 3.22.463-.047-1.022-.317-1.805-.805-2.327-.585-.626-1.482-.943-2.665-.943-.964 0-1.766.228-2.384.678l-1.15-1.77c.94-.684 2.12-1.031 3.507-1.031 1.842 0 3.237.542 4.147 1.611.832.977 1.269 2.345 1.298 4.066 2.912.567 4.763 2.572 4.796 5.657.015 1.465-.06 4.133-2.257 6.283-1.832 1.792-4.131 2.587-7.235 2.599zm-1.127-10.352c-1.482.035-2.559.75-2.536 1.723.02.878.89 1.633 2.275 1.531 1.077-.079 1.946-.593 2.583-1.529.47-.69.798-1.576.976-2.633-.95-.307-2.043-.425-3.302-.092z"/>
+        </svg>
+    </a>
+    <a href="https://bsky.app/profile/juanelmestizo.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Bluesky" title="Bluesky" class="w-8 h-8 rounded-full bg-white text-navybase hover:bg-pereiragold transition flex items-center justify-center">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/>
+        </svg>
+    </a>
+    <a href="#territorios" class="ml-1 px-5 py-2.5 rounded-full bg-pereirared hover:bg-pereiraredhover text-white font-bold text-sm shadow-lg shadow-pereirared/30 transition">
+        Únete Hoy
+    </a>
+</div>
+
+                <!-- Botón Hamburguesa Móvil -->
+                <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl bg-navycard border border-white/15 text-white">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navycard border-b border-white/10 px-4 pt-2 pb-5 space-y-2">
+            <a href="#propuestas" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-100 hover:bg-navybase">Propuestas</a>
+            <a href="#historia" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-100 hover:bg-navybase">Historia</a>
+            <a href="#valores" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-100 hover:bg-navybase">Valores</a>
+            <a href="#agenda" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-100 hover:bg-navybase">Agenda</a>
+            <a href="#territorios" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-100 hover:bg-navybase">Territorios</a>
+            <a href="#territorios" class="mobile-link block w-full text-center mt-2 px-5 py-3 rounded-full bg-pereirared text-white font-bold text-sm">
+                Únete Hoy
+            </a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO DIVIDIDO EN DOS COLUMNAS CON BANDERA DE PEREIRA DIAGONAL      -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="bg-navybase border-b border-white/10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center min-h-[540px] lg:min-h-[600px]">
+
+                <!-- Columna Izquierda: Mensaje Principal (6 columnas) -->
+                <div class="lg:col-span-6 py-12 sm:py-16 lg:py-20 pr-0 lg:pr-8 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-navycard border border-white/10 text-xs font-bold uppercase tracking-widest text-pereiragold">
+                        <i class="fa-solid fa-landmark"></i>
+                        <span>MI HISTORIA</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-white uppercase leading-[1.08] tracking-tight">
+                        PEREIRA CON <span class="text-pereiragold">DIGNIDAD</span> Y FUTURO
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+                        
+Soy Juan Arredondo, progresista de izquierda de Risaralda, integrante del Pacto Histórico. Si eres damnificado por el terremoto o una persona que ama a Pereira, este es tu lugar: sumemos voluntades, talento y compromiso ciudadano para reconstruir nuestra ciudad con dignidad.
+                    </p>
+
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <a href="#territorios" class="px-7 py-3.5 rounded-xl bg-pereirared hover:bg-pereiraredhover text-white font-bold text-sm sm:text-base shadow-lg shadow-pereirared/30 transition">
+                            Súmate al cambio
+                        </a>
+                        <a href="#propuestas" class="px-6 py-3.5 rounded-xl bg-navycard hover:bg-navycard/80 border border-white/15 text-white font-semibold text-sm sm:text-base transition">
+                            Ver propuestas
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Bandera Diagonal de Pereira + Retrato Candidato (6 columnas) -->
+                <div class="lg:col-span-6 h-full flex items-end justify-center pereira-flag-diagonal rounded-t-3xl lg:rounded-none pt-8 px-4 sm:px-8">
+                    <div class="relative z-10 w-full max-w-md mx-auto">
+                        <!-- ================================================================= -->
+                        <!-- REEMPLAZAR IMAGEN: Fotografía vertical oficial del candidato      -->
+                        <!-- Ideal: foto con fondo transparente (.png) o retrato vertical      -->
+                        <!-- ================================================================= -->
+                        <img
+                            src="./FOTOS/1.png"
+                            alt="Candidato al Concejo de Pereira"
+                            class="w-full h-[380px] sm:h-[460px] lg:h-[520px] object-cover object-top rounded-t-2xl shadow-2xl"
+                            onerror="this.src='https://placehold.co/700x860/1E3150/FACC15?text=Foto+Candidato+Pereira'"
+                        >
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SECCIÓN SUPERPUESTA 1: PEREIRA QUE TRANSFORMA (HISTORIA)           -->
+    <!-- ===================================================================== -->
+    <section id="historia" class="py-16 sm:py-24 bg-navybase">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-0">
+
+                <!-- Imagen Izquierda con Badge Flotante -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+                        <!-- ================================================================= -->
+                        <!-- REEMPLAZAR IMAGEN: Foto del candidato dialogando en barrios       -->
+                        <!-- ================================================================= -->
+                        <!-- CONTENEDOR DEL CARRUSEL -->
+<div class="relative w-full h-[320px] sm:h-[410px] overflow-hidden rounded-2xl group">
+  
+<div data-slide="0" class="relative w-full h-[320px] sm:h-[410px] overflow-hidden rounded-2xl group">
+
+  <!-- PISTA DE FOTOS DESDE LOS BARRIOS -->
+  <div class="pista-slides flex w-full h-full transition-transform duration-500 ease-out">
+
+    <!-- FOTO 1 -->
+    <div class="w-full h-full flex-shrink-0">
+      <img
+        src="./FOTOS/IMG_1445.PNG"
+        alt="Trabajo comunitario en los barrios de Pereira 1"
+        class="w-full h-full object-cover"
+        onerror="this.src='https://placehold.co/800x600/1E3150/F8FAFC?text=Barrios+de+Pereira+1'"
+      />
+    </div>
+
+    <!-- FOTO 2 -->
+    <div class="w-full h-full flex-shrink-0">
+      <img
+        src="./FOTOS/IMG_1459.PNG"
+        alt="Trabajo comunitario en los barrios de Pereira 2"
+        class="w-full h-full object-cover"
+        onerror="this.src='https://placehold.co/800x600/1E3150/F8FAFC?text=Barrios+de+Pereira+2'"
+      />
+    </div>
+
+    <!-- FOTO 3 -->
+    <div class="w-full h-full flex-shrink-0">
+      <img
+        src="./FOTOS/IMG_4265.JPG.jpeg"
+        alt="Trabajo comunitario en los barrios de Pereira 3"
+        class="w-full h-full object-cover"
+        onerror="this.src='https://placehold.co/800x600/1E3150/F8FAFC?text=Barrios+de+Pereira+3'"
+      />
+    </div>
+
+  </div>
+
+  <!-- FLECHA IZQUIERDA -->
+  <button
+    type="button"
+    onclick="const box=this.parentElement; const pista=box.querySelector('.pista-slides'); const total=pista.children.length; let idx=(parseInt(box.dataset.slide||'0')-1+total)%total; box.dataset.slide=idx; pista.style.transform='translateX(-'+(idx*100)+'%)';"
+    class="absolute left-3 top-1/2 -translate-y-1/2 z-30 bg-black/70 hover:bg-black text-white w-11 h-11 rounded-full flex items-center justify-center shadow-lg cursor-pointer select-none"
+    aria-label="Anterior"
+  >
+    &#10094;
+  </button>
+
+  <!-- FLECHA DERECHA -->
+  <button
+    type="button"
+    onclick="const box=this.parentElement; const pista=box.querySelector('.pista-slides'); const total=pista.children.length; let idx=(parseInt(box.dataset.slide||'0')+1)%total; box.dataset.slide=idx; pista.style.transform='translateX(-'+(idx*100)+'%)';"
+    class="absolute right-14 top-1/2 -translate-y-1/2 z-30 bg-black/70 hover:bg-black text-white w-11 h-11 rounded-full flex items-center justify-center shadow-lg cursor-pointer select-none"
+    aria-label="Siguiente"
+  >
+    &#10095;
+  </button>
+
+</div>
+
+  <!-- BOTÓN FLECHA IZQUIERDA -->
+  <button
+    type="button"
+    onclick="moverCarrusel(-1)"
+    class="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition opacity-80 group-hover:opacity-100 cursor-pointer"
+    aria-label="Anterior"
+  >
+    &#10094;
+  </button>
+
+  <!-- BOTÓN FLECHA DERECHA -->
+  <button
+    type="button"
+    onclick="moverCarrusel(1)"
+    class="absolute right-14 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/80 text-white w-10 h-10 rounded-full flex items-center justify-center transition opacity-80 group-hover:opacity-100 cursor-pointer"
+    aria-label="Siguiente"
+  >
+    &#10095;
+  </button>
+
+</div>
+                        >
+                        <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-lg bg-navybase/90 backdrop-blur-sm border border-pereiragold/40 text-pereiragold text-xs font-extrabold uppercase tracking-wider">
+                            DESDE LOS BARRIOS
+                        </span>
+                    </div>
+                </div>
+
+                  <!-- Tarjeta Elevada Superpuesta a la Derecha -->
+                  <div class="lg:col-span-6 lg:-ml-12 relative z-10">
+                      <div class="bg-navycard rounded-2xl p-7 sm:p-10 lg:p-12 shadow-2xl border border-white/10 space-y-5">
+                          <div class="w-12 h-1 bg-pereiragold rounded-full"></div>
+                          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white uppercase tracking-tight">
+                            JUAN ARREDONDO 
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                          Nacido en Marsella, Risaralda en 1987 en una familia campesina y humilde, soy abogado, publicista, aspirante a magíster en Políticas Públicas y defensor de derechos humanos, además de desplazado por defender los derechos humanos durante el Estallido Social en Cali. Como político progresista de izquierda de Risaralda desde el Pacto Histórico, siempre trabajo para ejercer control político valiente, cuidando cada peso público y construyendo acuerdos reales con la gente.
+                        </p>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            
+                        </p>
+                        <div class="pt-2">
+                            <a href="#propuestas" class="inline-flex items-center gap-2 text-pereirared hover:text-pereiragold font-bold text-sm sm:text-base transition">
+                                <span>Conocer trayectoria</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SECCIÓN SUPERPUESTA 2: NUESTROS VALORES                            -->
+    <!-- ===================================================================== -->
+    <section id="valores" class="py-12 sm:py-20 bg-navybase">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-0">
+
+                <!-- Tarjeta Elevada Superpuesta a la Izquierda -->
+                <div class="lg:col-span-6 lg:-mr-12 relative z-10 order-2 lg:order-1">
+                    <div class="bg-navycard rounded-2xl p-7 sm:p-10 lg:p-12 shadow-2xl border border-white/10 space-y-5">
+                        <div class="w-12 h-1 bg-pereirared rounded-full"></div>
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white uppercase tracking-tight">
+                            VALORES
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Defiendo una izquierda democrática, moderna y transparente que pone la dignidad humana y el bienestar colectivo por encima de los intereses particulares.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-200">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-pereiragold"></span>
+                                <span>Cero tolerancia con la corrupción y contratación transparente.</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-pereirared"></span>
+                                <span>Justicia social, equidad de género y oportunidades para las juventudes.</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-pereiragold"></span>
+                                <span>Defensa irrestricta del río Otún, los páramos y el espacio público.</span>
+                            </li>
+                        </ul>
+                        <div class="pt-2">
+                            <a href="#territorios" class="inline-flex items-center gap-2 text-pereirared hover:text-pereiragold font-bold text-sm sm:text-base transition">
+                                <span>Sumarme a este equipo</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+               <!-- Imagen Derecha con Carrusel de 4 fotos (Autocontenido, sin script externo) -->
+<div class="lg:col-span-6 relative order-1 lg:order-2">
+    <div data-slide="0" class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 w-full h-[320px] sm:h-[410px] group">
+
+        <!-- PISTA DE 4 FOTOS -->
+        <div class="pista-slides flex w-full h-full transition-transform duration-500 ease-out">
+
+            <!-- FOTO 1 -->
+            <div class="w-full h-full flex-shrink-0">
+                <img
+                    src="./FOTOS/IMG_1449.PNG"
+                    alt="Juventudes y liderazgo ciudadano en Pereira 1"
+                    class="w-full h-full object-cover"
+                    onerror="this.src='https://placehold.co/800x600/1E3150/FACC15?text=Concejo+de+Pereira+1'"
+                >
+            </div>
+
+            <!-- FOTO 2 -->
+            <div class="w-full h-full flex-shrink-0">
+                <img
+                    src="./FOTOS/IMG_1450.PNG"
+                    alt="Juventudes y liderazgo ciudadano en Pereira 2"
+                    class="w-full h-full object-cover"
+                    onerror="this.src='https://placehold.co/800x600/1E3150/FACC15?text=Concejo+de+Pereira+2'"
+                >
+            </div>
+
+            <!-- FOTO 3 -->
+            <div class="w-full h-full flex-shrink-0">
+                <img
+                    src="./FOTOS/IMG_1451.PNG"
+                    alt="Juventudes y liderazgo ciudadano en Pereira 3"
+                    class="w-full h-full object-cover"
+                    onerror="this.src='https://placehold.co/800x600/1E3150/FACC15?text=Concejo+de+Pereira+3'"
+                >
+            </div>
+
+            <!-- FOTO 4 -->
+            <div class="w-full h-full flex-shrink-0">
+                <img
+                    src="./FOTOS/IMG_1461.PNG"
+                    alt="Juventudes y liderazgo ciudadano en Pereira 4"
+                    class="w-full h-full object-cover"
+                    onerror="this.src='https://placehold.co/800x600/1E3150/FACC15?text=Concejo+de+Pereira+4'"
+                >
+            </div>
+
+        </div>
+
+        <!-- FLECHA IZQUIERDA (Lógica integrada directo en el botón) -->
+        <button
+            type="button"
+            onclick="const box=this.parentElement; const pista=box.querySelector('.pista-slides'); const total=pista.children.length; let idx=(parseInt(box.dataset.slide||'0')-1+total)%total; box.dataset.slide=idx; pista.style.transform='translateX(-'+(idx*100)+'%)';"
+            class="absolute left-3 top-1/2 -translate-y-1/2 z-30 bg-black/70 hover:bg-black text-white w-11 h-11 rounded-full flex items-center justify-center shadow-lg cursor-pointer select-none"
+            aria-label="Anterior"
+        >
+            &#10094;
+        </button>
+
+        <!-- FLECHA DERECHA (Lógica integrada directo en el botón) -->
+        <button
+            type="button"
+            onclick="const box=this.parentElement; const pista=box.querySelector('.pista-slides'); const total=pista.children.length; let idx=(parseInt(box.dataset.slide||'0')+1)%total; box.dataset.slide=idx; pista.style.transform='translateX(-'+(idx*100)+'%)';"
+            class="absolute right-3 top-1/2 -translate-y-1/2 z-30 bg-black/70 hover:bg-black text-white w-11 h-11 rounded-full flex items-center justify-center shadow-lg cursor-pointer select-none"
+            aria-label="Siguiente"
+        >
+            &#10095;
+        </button>
+
+    </div>
+</div>
+
+        <!-- FLECHA IZQUIERDA -->
+        <button
+            type="button"
+            onclick="pasarSlideDerecha(-1)"
+            class="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 hover:bg-black/85 text-white w-10 h-10 rounded-full flex items-center justify-center transition opacity-90 cursor-pointer"
+            aria-label="Anterior"
+        >
+            &#10094;
+        </button>
+
+        <!-- FLECHA DERECHA -->
+        <button
+            type="button"
+            onclick="pasarSlideDerecha(1)"
+            class="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 hover:bg-black/85 text-white w-10 h-10 rounded-full flex items-center justify-center transition opacity-90 cursor-pointer"
+            aria-label="Siguiente"
+        >
+            &#10095;
+        </button>
+
+    </div>
+</div>
+                        <span class="absolute top-4 right-4 px-3.5 py-1.5 rounded-lg bg-navybase/90 backdrop-blur-sm border border-pereirared/50 text-white text-xs font-extrabold uppercase tracking-wider">
+                            CONCEJO DE PEREIRA
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. EJES PROGRAMÁTICOS (4 TARJETAS CON MODAL DETALLADO)                -->
+    <!-- ===================================================================== -->
+    <section id="propuestas" class="py-16 sm:py-24 bg-navybase border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-2xl mb-12 space-y-3">
+                <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-pereiragold">
+                    Agenda Para los Pereiranos
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">
+                    EJES PROGRAMÁTICOS
+                </h2>
+                <p class="text-sm sm:text-base text-slate-300">
+                    Cuatro proyectos de acuerdo concretos para transformar la calidad de vida en Pereira.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Proyecto 1 -->
+                <article class="bg-navycard rounded-2xl p-6 border border-white/10 hover:border-pereiragold/50 transition flex flex-col justify-between shadow-xl">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-pereiragold/15 border border-pereiragold/40 text-pereiragold flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white uppercase leading-snug">
+                            Empleo Juvenil y Economía Popular
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Incentivos tributarios municipales para empresas que contraten primer empleo joven y fondo semilla para emprendimientos barriales.
+                        </p>
+                    </div>
+                    <button type="button" data-project="0" class="open-project-btn mt-6 pt-4 border-t border-white/10 inline-flex items-center gap-2 text-pereirared hover:text-pereiragold font-bold text-sm transition text-left">
+                        <span>Ver proyecto</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <!-- Proyecto 2 -->
+                <article class="bg-navycard rounded-2xl p-6 border border-white/10 hover:border-pereiragold/50 transition flex flex-col justify-between shadow-xl">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-pereirared/15 border border-pereirared/40 text-pereirared flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-bus"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white uppercase leading-snug">
+                            Movilidad y Megabús Digno
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Tarifa diferencial estudiantil, mejor frecuencia de rutas alimentadoras en comunas periféricas y red segura de ciclorrutas.
+                        </p>
+                    </div>
+                    <button type="button" data-project="1" class="open-project-btn mt-6 pt-4 border-t border-white/10 inline-flex items-center gap-2 text-pereirared hover:text-pereiragold font-bold text-sm transition text-left">
+                        <span>Ver proyecto</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <!-- Proyecto 3 -->
+                <article class="bg-navycard rounded-2xl p-6 border border-white/10 hover:border-pereiragold/50 transition flex flex-col justify-between shadow-xl">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-pereiragold/15 border border-pereiragold/40 text-pereiragold flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white uppercase leading-snug">
+                            Agua, Paisaje Cultural Cafetero y Ambiente
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Protección estricta de la cuenca del río Otún, acueductos comunitarios rurales y defensa de nuestros corregimientos cafeteros.
+                        </p>
+                    </div>
+                    <button type="button" data-project="2" class="open-project-btn mt-6 pt-4 border-t border-white/10 inline-flex items-center gap-2 text-pereirared hover:text-pereiragold font-bold text-sm transition text-left">
+                        <span>Ver proyecto</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <!-- Proyecto 4 -->
+                <article class="bg-navycard rounded-2xl p-6 border border-white/10 hover:border-pereiragold/50 transition flex flex-col justify-between shadow-xl">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-pereirared/15 border border-pereirared/40 text-pereirared flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-white uppercase leading-snug">
+                           Memoria Sísmica y Atención Digna a Damnificados
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Con miles de familias afectadas y zonas sensibles en el centro, laderas, llenos antrópicos y corregimientos—el enfoque no es solo reaccionar cuando tiembla, sino prevenir, proteger y reparar a tiempo.
+                        </p>
+                    </div>
+                    <button type="button" data-project="3" class="open-project-btn mt-6 pt-4 border-t border-white/10 inline-flex items-center gap-2 text-pereirared hover:text-pereiragold font-bold text-sm transition text-left">
+                        <span>Ver proyecto</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. TERRITORIOS Y AGENDA (ENCUENTROS + FORMULARIO CON GPS DE BARRIO)   -->
+    <!-- ===================================================================== -->
+    <section id="territorios" class="py-16 sm:py-24 bg-navybase border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+                <!-- Columna Izquierda: Agenda Barrial en Pereira (5 columnas) -->
+                <div id="agenda" class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-pereiragold">
+                            En la Calle y el Territorio
+                        </span>
+                        <h2 class="text-3xl font-extrabold text-white uppercase tracking-tight mt-2">
+                            AGENDA BARRIAL
+                        </h2>
+                        <p class="text-sm text-slate-300 mt-2">
+                            Recorremos cada semana las 19 comunas y los 12 corregimientos de Pereira escuchando propuestas ciudadanas.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-navycard rounded-2xl p-5 border border-white/10 flex items-start gap-4">
+                            <div class="px-3 py-2 rounded-xl bg-pereirared text-white text-center shrink-0">
+                                <span class="block text-xs font-bold uppercase">SÁB</span>
+                                <span class="block text-lg font-extrabold leading-none">14</span>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-pereiragold uppercase">Comuna Cuba · Parque Guadalupe Zapata</span>
+                                <h3 class="text-base font-bold text-white mt-0.5">Asamblea Juvenil y Cultura Popular</h3>
+                                <p class="text-xs text-slate-300 mt-1">3:00 p. m. · Micrófono abierto y construcción de agenda.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-navycard rounded-2xl p-5 border border-white/10 flex items-start gap-4">
+                            <div class="px-3 py-2 rounded-xl bg-pereiragold text-navybase text-center shrink-0">
+                                <span class="block text-xs font-bold uppercase">MIÉ</span>
+                                <span class="block text-lg font-extrabold leading-none">18</span>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-pereiragold uppercase">Comuna Centro · Plaza de Bolívar</span>
+                                <h3 class="text-base font-bold text-white mt-0.5">Foro Movilidad y Espacio Público</h3>
+                                <p class="text-xs text-slate-300 mt-1">5:30 p. m. · Diálogo con estudiantes y comerciantes.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-navycard rounded-2xl p-5 border border-white/10 flex items-start gap-4">
+                            <div class="px-3 py-2 rounded-xl bg-pereirared text-white text-center shrink-0">
+                                <span class="block text-xs font-bold uppercase">DOM</span>
+                                <span class="block text-lg font-extrabold leading-none">22</span>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-pereiragold uppercase">Corregimiento La Florida · Cuenca Otún</span>
+                                <h3 class="text-base font-bold text-white mt-0.5">Caminata en Defensa del Agua</h3>
+                                <p class="text-xs text-slate-300 mt-1">8:30 a. m. · Encuentro con líderes ambientales y rurales.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+<!-- Columna Derecha: Formulario Ciudadano en Tarjeta #1E3150 (7 columnas) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-navycard rounded-2xl p-7 sm:p-10 border border-white/10 shadow-2xl">
+                        <div class="mb-6">
+                            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-pereiragold">
+                                Participación Ciudadana
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white uppercase tracking-tight mt-1">
+                                ¿ERES DAMNIFICADO DEL TERREMOTO EN PEREIRA? 
+                            </h2>
+                            <p class="text-sm text-slate-300 mt-2">
+                                Regístrate para recibir invitaciones en tu sector y ser parte del equipo territorial en Pereira.
+                            </p>
+                        </div>
+<form id="citizen-form" class="space-y-4" autocomplete="off" novalidate>
+    <!-- Fila 1: Nombre y WhatsApp -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+            <label for="cit-name" class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5">Nombre Completo *</label>
+            <input type="text" id="cit-name" name="nombre" autocomplete="off" required placeholder="Ej. Camila Morales" class="w-full px-4 py-3 rounded-xl bg-navybase border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-pereiragold transition">
+        </div>
+        <div>
+            <label for="cit-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5">WhatsApp / Teléfono *</label>
+            <input type="tel" id="cit-phone" name="telefono" autocomplete="off" required placeholder="Ej. 310 000 0000" class="w-full px-4 py-3 rounded-xl bg-navybase border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-pereiragold transition">
+        </div>
+    </div>
+
+    <!-- Fila 2: Correo Electrónico y Edad (18 a 100 años) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+            <label for="cit-email" class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5">Correo Electrónico *</label>
+            <input type="email" id="cit-email" name="correo" autocomplete="off" required placeholder="Ej. camila@correo.com" class="w-full px-4 py-3 rounded-xl bg-navybase border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-pereiragold transition">
+        </div>
+        <div>
+            <label for="cit-age" class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5">Edad (18 a 100 años) *</label>
+            <input type="number" id="cit-age" name="edad" min="18" max="100" autocomplete="off" required placeholder="Ej. 32" class="w-full px-4 py-3 rounded-xl bg-navybase border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-pereiragold transition">
+        </div>
+    </div>
+
+    <!-- Fila 3: 19 Comunas y 12 Corregimientos de Pereira -->
+    <div>
+        <label for="cit-commune" class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5">Comuna o Corregimiento de Pereira *</label>
+        <select id="cit-commune" name="comuna" required class="w-full px-4 py-3 rounded-xl bg-navybase border border-white/15 text-white text-sm focus:outline-none focus:border-pereiragold transition">
+            <option value="">Selecciona tu comuna o corregimiento...</option>
+            <optgroup label="19 Comunas Urbanas de Pereira">
+                <option value="Comuna Ferrocarril">Comuna Ferrocarril</option>
+                <option value="Comuna Olímpica">Comuna Olímpica</option>
+                <option value="Comuna San Joaquín">Comuna San Joaquín</option>
+                <option value="Comuna Cuba">Comuna Cuba</option>
+                <option value="Comuna El Oso">Comuna El Oso</option>
+                <option value="Comuna Perla del Otún">Comuna Perla del Otún</option>
+                <option value="Comuna Consota">Comuna Consota</option>
+                <option value="Comuna El Rocío">Comuna El Rocío</option>
+                <option value="Comuna El Poblado">Comuna El Poblado</option>
+                <option value="Comuna Jardín">Comuna Jardín</option>
+                <option value="Comuna San Nicolás">Comuna San Nicolás</option>
+                <option value="Comuna Centro">Comuna Centro</option>
+                <option value="Comuna Río Otún">Comuna Río Otún</option>
+                <option value="Comuna Boston">Comuna Boston</option>
+                <option value="Comuna Universidad">Comuna Universidad</option>
+                <option value="Comuna Villavicencio">Comuna Villavicencio</option>
+                <option value="Comuna Oriente">Comuna Oriente</option>
+                <option value="Comuna Villa Santana">Comuna Villa Santana</option>
+                <option value="Comuna Del Café">Comuna Del Café</option>
+            </optgroup>
+            <optgroup label="12 Corregimientos de Pereira">
+                <option value="Corregimiento Altagracia">Corregimiento Altagracia</option>
+                <option value="Corregimiento Arabia">Corregimiento Arabia</option>
+                <option value="Corregimiento Caimalito">Corregimiento Caimalito</option>
+                <option value="Corregimiento Cerritos">Corregimiento Cerritos</option>
+                <option value="Corregimiento Combia Alta">Corregimiento Combia Alta</option>
+                <option value="Corregimiento Combia Baja">Corregimiento Combia Baja</option>
+                <option value="Corregimiento Estrella - La Palmilla">Corregimiento Estrella - La Palmilla</option>
+                <option value="Corregimiento La Bella">Corregimiento La Bella</option>
+                <option value="Corregimiento La Florida">Corregimiento La Florida</option>
+                <option value="Corregimiento Morelia">Corregimiento Morelia</option>
+                <option value="Corregimiento Puerto Caldas">Corregimiento Puerto Caldas</option>
+                <option value="Corregimiento Tribunas">Corregimiento Tribunas</option>
+            </optgroup>
+            <option value="Otro Municipio / Área Metropolitana">Otro Municipio / Área Metropolitana</option>
+        </select>
+    </div>
+
+    <!-- Fila 4: Barrio o Vereda + Botón GPS -->
+    <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <label for="cit-neighborhood" class="block text-xs font-bold uppercase tracking-wider text-slate-200">Barrio o Vereda *</label>
+            <button type="button" id="gps-locate-btn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-navybase hover:bg-navydeep border border-pereiragold/40 text-pereiragold text-xs font-semibold transition cursor-pointer">
+                <i class="fa-solid fa-location-crosshairs"></i>
+                <span id="gps-btn-text">Ubicar por GPS</span>
+            </button>
+        </div>
+        <input type="text" id="cit-neighborhood" name="barrio" autocomplete="off" required placeholder="Ej. Álamos, Boston, Los 2500 Lotes, La Florida..." class="w-full px-4 py-3 rounded-xl bg-navybase border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-pereiragold transition">
+        <p id="gps-status-msg" class="hidden text-xs text-pereiragold mt-1.5"></p>
+    </div>
+
+    <!-- Fila 5: ¿Quieres tomarte un café conmigo? (Sí / No) -->
+    <div>
+        <label for="cit-coffee" class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1.5">¿Quieres tomarte un café conmigo? *</label>
+        <select id="cit-coffee" name="cafe" required class="w-full px-4 py-3 rounded-xl bg-navybase border border-white/15 text-white text-sm focus:outline-none focus:border-pereiragold transition">
+            <option value="">Selecciona Sí o No...</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+        </select>
+    </div>
+
+    <!-- Caja de error -->
+    <div id="form-error-box" class="hidden p-3 rounded-xl bg-pereirared/15 border border-pereirared/50 text-red-200 text-xs font-medium">
+        Por favor completa todos los campos obligatorios correctamente (recuerda que la edad debe ser entre 18 y 100 años).
+    </div>
+<div class="mt-4 space-y-2 text-xs text-slate-300">
+  <label class="flex items-start gap-2.5 cursor-pointer select-none">
+    <input
+      type="checkbox"
+      id="acepta-datos"
+      name="acepta_datos"
+      required
+      class="mt-0.5 h-4 w-4 rounded border-white/20 bg-navycard text-pereirared focus:ring-pereiragold shrink-0"
+    />
+    <span>
+      Autorizo el tratamiento de mis datos personales conforme a la
+      <a href="#politica-datos" class="underline text-pereiragold hover:opacity-90">
+        Política de Tratamiento de Datos
+      </a>
+      y la Ley 1581 de 2012.
+    </span>
+  </label>
+</div>
+    <button type="submit" id="cit-submit-btn" class="w-full py-3.5 px-6 rounded-xl bg-pereirared hover:bg-pereiraredhover text-white font-bold text-sm sm:text-base shadow-lg shadow-pereirared/30 transition cursor-pointer">
+        Enviar y sumarme
+    </button>
+</form>
+
+                        <!-- Confirmación al enviar -->
+                        <div id="citizen-success" class="hidden text-center py-8 space-y-3">
+                            <div class="w-14 h-14 rounded-2xl bg-pereiragold/20 border border-pereiragold text-pereiragold flex items-center justify-center mx-auto text-2xl">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-white uppercase">¡Gracias por sumarte!</h3>
+                            <p class="text-sm text-slate-300 max-w-md mx-auto">
+                                Registramos tu participación desde <span id="success-territory-label" class="text-pereiragold font-bold"></span>. Pronto nos comunicaremos contigo.
+                            </p>
+                            <button type="button" id="reset-citizen-form" class="mt-2 px-4 py-2 rounded-xl bg-navybase hover:bg-navydeep border border-white/15 text-xs font-semibold text-slate-200 transition cursor-pointer">
+                                Registrar otra persona
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ===================================================================== -->
+    <!-- 7. FOOTER LIMPIO CON GORRO FRIGIO Y ACCESO PRIVADO DISCRETO           -->
+    <!-- ===================================================================== -->
+    <footer class="bg-navydeep border-t border-white/10 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="29" y="38" width="6" height="20" rx="2" fill="#FACC15"/>
+                    <path d="M16 41C16 25 23 11 35 11C41 11 45 15 44 20C43 24 38 24 37 21C36 27 48 31 48 41C48 43 45 45 32 45C19 45 16 43 16 41Z" fill="#E03131" stroke="#FACC15" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <span class="font-extrabold text-white uppercase tracking-wider">JUAN ARREDONDO PEREIRA</span>
+                <span>&middot;</span>
+                <span>POR PEREIRA </span>
+            </div>
+<img src="./FOTOS/Pacto_Hist%C3%B3rico_Logo_Oficial.png" alt="Logo Juan Arredondo Pereira" class="h-12 md:h-14 w-auto object-contain shrink-0" />
+            <div class="flex items-center gap-5">
+                <a href="#propuestas" class="hover:text-pereiragold transition">Propuestas</a>
+                <a href="#historia" class="hover:text-pereiragold transition">Historia</a>
+                <a href="#valores" class="hover:text-pereiragold transition">Valores</a>
+                <a href="#territorios" class="hover:text-pereiragold transition">Territorios</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span>&copy; <span id="secret-year" class="select-none cursor-default">2026</span> Pereira, Risaralda</span>
+                <!-- Candado muy discreto para abrir el Lector Territorial Privado -->
+                <button type="button" id="secret-lock-trigger" aria-label="Acceso privado" class="text-slate-600 hover:text-pereiragold transition p-1">
+                    <i class="fa-solid fa-lock text-[11px]"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE DETALLE DE PROYECTO DE ACUERDO                               -->
+    <!-- ===================================================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navydeep/85 backdrop-blur-sm">
+        <div class="bg-navycard border border-white/15 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <span id="modal-project-tag" class="text-xs font-extrabold uppercase tracking-widest text-pereiragold">Proyecto de Acuerdo</span>
+                <button type="button" id="close-project-modal" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <h3 id="modal-project-title" class="text-2xl font-extrabold text-white uppercase"></h3>
+            <p id="modal-project-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+            <div class="bg-navybase rounded-xl p-4 border border-white/10 space-y-2">
+                <p class="text-xs font-bold uppercase text-pereiragold">Acciones Clave:</p>
+                <ul id="modal-project-bullets" class="space-y-1.5 text-xs sm:text-sm text-slate-200 list-disc pl-4"></ul>
+            </div>
+            <div class="pt-2 flex justify-end">
+                <a href="#territorios" id="modal-project-cta" class="px-5 py-2.5 rounded-xl bg-pereirared hover:bg-pereiraredhover text-white font-bold text-xs sm:text-sm transition">
+                    Apoyar esta iniciativa
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL CONTRASEÑA PARA LECTOR TERRITORIAL PRIVADO (OCULTO AL PÚBLICO)  -->
+    <!-- ===================================================================== -->
+    <div id="private-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navydeep/90 backdrop-blur-md">
+        <div class="bg-navycard border border-pereiragold/40 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-pereiragold">Comando Territorial</span>
+                <button type="button" id="close-auth-modal" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <h3 class="text-xl font-extrabold text-white uppercase">Acceso Privado</h3>
+            <p class="text-xs text-slate-300">Ingresa la contraseña de campaña para abrir el mapa de barrios, comunas y corregimientos de Pereira.</p>
+            <form id="private-auth-form" class="space-y-3">
+                <input type="password" id="private-pass-input" autocomplete="off" placeholder="Contraseña" class="w-full px-4 py-2.5 rounded-xl bg-navybase border border-white/15 text-white text-sm focus:outline-none focus:border-pereiragold">
+                <p id="private-auth-error" class="hidden text-xs text-pereirared font-semibold">Contraseña incorrecta.</p>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-pereirared hover:bg-pereiraredhover text-white font-bold text-sm transition">
+                    Ingresar al Mapa Territorial
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PANEL PRIVADO: MAPA INTERACTIVO DE PEREIRA Y REGISTRO DE BARRIOS      -->
+    <!-- ===================================================================== -->
+    <div id="private-territorial-panel" class="fixed inset-0 z-50 hidden flex-col bg-navydeep/95 backdrop-blur-lg overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <div class="max-w-7xl mx-auto w-full space-y-6">
+
+            <!-- Cabecera del Panel Privado -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-pereiragold">Uso Exclusivo · Campaña Concejo de Pereira</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white uppercase">Mapa Territorial · Barrios y Comunas de Pereira</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" id="export-csv-btn" class="px-4 py-2.5 rounded-xl bg-pereiragold hover:bg-yellow-300 text-navybase font-extrabold text-xs inline-flex items-center gap-2 transition">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <span>Exportar CSV / Excel</span>
+                    </button>
+                    <button type="button" id="clear-logs-btn" class="px-4 py-2.5 rounded-xl bg-navycard hover:bg-navycard/80 border border-white/15 text-slate-300 font-semibold text-xs transition">
+                        Limpiar datos
+                    </button>
+                    <button type="button" id="close-territorial-panel" class="px-4 py-2.5 rounded-xl bg-pereirared hover:bg-pereiraredhover text-white font-bold text-xs transition">
+                        Cerrar panel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Métricas Clave -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-navycard rounded-2xl p-5 border border-white/10">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Visitas y Registros</p>
+                    <p id="kpi-total" class="text-3xl font-extrabold text-white mt-1">0</p>
+                </div>
+                <div class="bg-navycard rounded-2xl p-5 border border-white/10">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Comunas / Corregimientos Activos</p>
+                    <p id="kpi-communes" class="text-3xl font-extrabold text-pereiragold mt-1">0</p>
+                </div>
+                <div class="bg-navycard rounded-2xl p-5 border border-white/10">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Barrios / Veredas Identificados</p>
+                    <p id="kpi-neighborhoods" class="text-3xl font-extrabold text-pereirared mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- Mapa Interactivo de Pereira + Buscador y Tabla -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Mapa Leaflet CartoDB Dark Matter (6 columnas) -->
+                <div class="lg:col-span-6 bg-navycard rounded-2xl p-4 border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold uppercase tracking-wider text-white">Geolocalización en Pereira</h3>
+                        <span class="text-[11px] text-pereiragold">Haz clic en un círculo o fila para centrar</span>
+                    </div>
+                    <div id="pereira-leaflet-map" class="w-full h-[360px] sm:h-[420px] rounded-xl overflow-hidden border border-white/15"></div>
+                </div>
+
+                <!-- Buscador y Detalle Territorial (6 columnas) -->
+                <div class="lg:col-span-6 bg-navycard rounded-2xl p-5 border border-white/10 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h3 class="text-sm font-extrabold uppercase tracking-wider text-white">Detalle por Barrio y Comuna</h3>
+                            <input type="text" id="territorial-search" placeholder="Buscar barrio, comuna o nombre..." class="px-3.5 py-2 rounded-xl bg-navybase border border-white/15 text-white placeholder-slate-400 text-xs focus:outline-none focus:border-pereiragold">
+                        </div>
+
+                        <div class="overflow-x-auto max-h-[360px] overflow-y-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-white/10 text-slate-400 uppercase">
+                                        <th class="py-2.5 pr-3">Fecha</th>
+                                        <th class="py-2.5 pr-3">Origen</th>
+                                        <th class="py-2.5 pr-3">Comuna / Correg.</th>
+                                        <th class="py-2.5 pr-3">Barrio / Vereda</th>
+                                        <th class="py-2.5">Contacto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="territorial-tbody" class="divide-y divide-white/5 text-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: MODALES, GPS BARRIAL Y MAPA TERRITORIAL PRIVADO           -->
+    <!-- ===================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const COMMAND_PASSWORD = 'RISARALDA2026';
+            const STORAGE_KEY = 'pereira_concejo_territorial_v2';
+
+            // Coordenadas base de referencia en Pereira (centro y comunas/corregimientos)
+            const PEREIRA_CENTER = [4.8133, -75.6961];
+            const SECTOR_COORDS = {
+                'Comuna Centro': [4.8143, -75.6946],
+                'Comuna Cuba': [4.8038, -75.7369],
+                'Comuna El Oso': [4.7975, -75.7445],
+                'Comuna Perla del Otún': [4.8012, -75.7295],
+                'Comuna Consota': [4.7955, -75.7235],
+                'Comuna San Joaquín': [4.8065, -75.7250],
+                'Comuna Olímpica': [4.8058, -75.7145],
+                'Comuna Ferrocarril': [4.8125, -75.7095],
+                'Comuna El Rocío': [4.7932, -75.7120],
+                'Comuna El Poblado': [4.7928, -75.6895],
+                'Comuna Jardín': [4.8025, -75.6930],
+                'Comuna San Nicolás': [4.8110, -75.6995],
+                'Comuna Río Otún': [4.8178, -75.6975],
+                'Comuna Boston': [4.8075, -75.6875],
+                'Comuna Universidad': [4.7965, -75.6885],
+                'Comuna Villavicencio': [4.8155, -75.6880],
+                'Comuna Oriente': [4.8120, -75.6765],
+                'Comuna Villa Santana': [4.8060, -75.6675],
+                'Comuna Del Café': [4.7885, -75.7350],
+                'Corregimiento Cerritos': [4.8145, -75.8120],
+                'Corregimiento Puerto Caldas': [4.8165, -75.8980],
+                'Corregimiento Caimalito': [4.8285, -75.8620],
+                'Corregimiento La Florida': [4.7645, -75.6050],
+                'Corregimiento Altagracia': [4.7685, -75.7420],
+                'Corregimiento Arabia': [4.7495, -75.7180],
+                'Corregimiento Tribunas': [4.7620, -75.6680],
+                'Corregimiento Combia Alta': [4.8550, -75.7220],
+                'Corregimiento Combia Baja': [4.8420, -75.7450],
+                'Corregimiento Morelia': [4.7850, -75.7750],
+                'Corregimiento La Bella': [4.7780, -75.6350],
+                'Corregimiento Estrella - La Palmilla': [4.7920, -75.6480]
+            };
+
+            // Datos detallados de los 4 Proyectos de Acuerdo
+            const PROJECTS_DATA = [
+                {
+                    tag: 'Proyecto de Acuerdo 01 · Juventud y Trabajo',
+                    title: 'Empleo Juvenil y Economía Popular',
+                    desc: 'Política municipal de primer empleo digno, compras públicas locales a unidades productivas barriales y estímulos a industrias creativas y digitales en Pereira.',
+                    bullets: [
+                        'Descuentos en Industria y Comercio para empresas pereiranas que contraten jóvenes de 18 a 28 años sin experiencia previa.',
+                        'Fondo Municipal de Capital Semilla sin intereses para emprendimientos de economía popular en comunas y corregimientos.',
+                        'Formalización y espacios dignos de comercialización para vendedores populares y artesanos.'
+                    ]
+                },
+                {
+                    tag: 'Proyecto de Acuerdo 02 · Transporte y Ciudad',
+                    title: 'Movilidad y Megabús Digno',
+                    desc: 'Revisión integral de frecuencias de rutas alimentadoras, tarifa diferencial para estudiantes y conexión segura de ciclorrutas entre comunas.',
+                    bullets: [
+                        'Tarifa diferencial en Megabús para estudiantes de colegios públicos, SENA y universidades.',
+                        'Auditoría ciudadana a tiempos de espera en Villa Santana, Cuba, El Oso, Tokio y corregimientos.',
+                        'Mantenimiento y señalización de ciclorrutas conectando el Centro, Universidad y Cuba.'
+                    ]
+                },
+                {
+                    tag: 'Proyecto de Acuerdo 03 · Territorio y Sostenibilidad',
+                    title: 'Agua, Paisaje Cultural Cafetero y Ambiente',
+                    desc: 'Blindaje ambiental de la cuenca alta del río Otún, fortalecimiento a acueductos comunitarios y protección del suelo rural frente a la expansión urbana desordenada.',
+                    bullets: [
+                        'Inversión directa en infraestructura y asistencia técnica para acueductos comunitarios rurales.',
+                        'Protección de zonas de recarga hídrica y corredores biológicos del Paisaje Cultural Cafetero.',
+                        'Programa de recuperación de quebradas urbanas y parques ecológicos barriales.'
+                    ]
+                },
+                {
+                    tag: 'Proyecto de Acuerdo 04 · Bienestar y Tejido Social',
+                    title: 'Memoria Sísmica y Atención Digna a Damnificados',
+                    desc: 'Red territorial de atención psicológica gratuita, casas de la cultura vivas y apoyo permanente a escuelas deportivas y artísticas en los barrios.',
+                    bullets: [
+                        'Censo y trazabilidad territorial de damnificados: Cruzar los registros que estás levantando en comunas y corregimientos con las zonas de mayor vulnerabilidad histórica para priorizar visitas técnicas y rutas de acompañamiento reales, sin que nadie quede por fuera.',
+                        'Acompañamiento jurídico y social sin trámites eternos: Orientación clara y gratuita para familias damnificadas en subsidios de vivienda, reasentamiento, arrendamiento temporal y reclamaciones cuando pierden su hogar o su sustento.',
+                        'Iluminación y recuperación de escenarios deportivos barriales en las 19 comunas.'
+                    ]
+                }
+            ];
+
+            // --- Almacenamiento Local Silencioso ---
+            function getRecords() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    const data = raw ? JSON.parse(raw) : [];
+                    return Array.isArray(data) ? data : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveRecords(records) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(records.slice(0, 600)));
+                } catch (e) {
+                    // Silencioso en navegación privada
+                }
+            }
+
+            function addTerritorialRecord(item) {
+                const records = getRecords();
+                const fallbackCoords = SECTOR_COORDS[item.commune] || PEREIRA_CENTER;
+                records.unshift({
+                    id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                    timestamp: new Date().toLocaleString('es-CO'),
+                    source: item.source || 'Visita Web',
+                    commune: item.commune || 'Pereira (Red)',
+                    neighborhood: item.neighborhood || 'Detección general',
+                    contact: item.contact || 'Visitante anónimo',
+                    lat: typeof item.lat === 'number' ? item.lat : fallbackCoords[0],
+                    lng: typeof item.lng === 'number' ? item.lng : fallbackCoords[1]
+                });
+                saveRecords(records);
+            }
+
+            // Captura silenciosa al entrar a la web
+            (async function captureSilentVisit() {
+                let cityLabel = 'Pereira (Red)';
+                let lat = PEREIRA_CENTER[0];
+                let lng = PEREIRA_CENTER[1];
+                try {
+                    const controller = new AbortController();
+                    const timeout = setTimeout(() => controller.abort(), 2500);
+                    const res = await fetch('https://ipapi.co/json/', { signal: controller.signal });
+                    clearTimeout(timeout);
+                    if (res.ok) {
+                        const geo = await res.json();
+                        if (geo && geo.city) cityLabel = geo.city + ' (Red)';
+                        if (geo && typeof geo.latitude === 'number' && typeof geo.longitude === 'number') {
+                            lat = geo.latitude;
+                            lng = geo.longitude;
+                        }
+                    }
+                } catch (err) {
+                    // Silencioso
+                }
+
+                addTerritorialRecord({
+                    source: 'Visita Web',
+                    commune: cityLabel,
+                    neighborhood: 'IP Pública (sin GPS)',
+                    contact: 'Sesión web',
+                    lat: lat,
+                    lng: lng
+                });
+            })();
+
+            // --- Menú Móvil ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const opening = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !opening);
+                mobileMenuIcon.classList.toggle('fa-bars', !opening);
+                mobileMenuIcon.classList.toggle('fa-xmark', opening);
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuIcon.classList.add('fa-bars');
+                    mobileMenuIcon.classList.remove('fa-xmark');
+                });
+            });
+
+            // --- Animación Reveal al hacer Scroll ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // --- Modal de Proyectos de Acuerdo ---
+            const projectModal = document.getElementById('project-modal');
+            const closeProjectModal = document.getElementById('close-project-modal');
+            const modalProjectCta = document.getElementById('modal-project-cta');
+
+            document.querySelectorAll('.open-project-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-project'));
+                    const data = PROJECTS_DATA[idx];
+                    if (!data) return;
+                    document.getElementById('modal-project-tag').textContent = data.tag;
+                    document.getElementById('modal-project-title').textContent = data.title;
+                    document.getElementById('modal-project-desc').textContent = data.desc;
+                    document.getElementById('modal-project-bullets').innerHTML = data.bullets
+                        .map(b => `<li>${b}</li>`)
+                        .join('');
+                    projectModal.classList.remove('hidden');
+                    projectModal.classList.add('flex');
+                });
+            });
+
+            function hideProjectModal() {
+                projectModal.classList.add('hidden');
+                projectModal.classList.remove('flex');
+            }
+            closeProjectModal.addEventListener('click', hideProjectModal);
+            modalProjectCta.addEventListener('click', hideProjectModal);
+            projectModal.addEventListener('click', (e) => {
+                if (e.target === projectModal) hideProjectModal();
+            });
+
+            // --- Detección GPS Opcional de Barrio en el Formulario Ciudadano ---
+            let detectedGpsCoords = null;
+            const gpsLocateBtn = document.getElementById('gps-locate-btn');
+            const gpsBtnText = document.getElementById('gps-btn-text');
+            const gpsStatusMsg = document.getElementById('gps-status-msg');
+            const neighborhoodInput = document.getElementById('cit-neighborhood');
+            const communeSelect = document.getElementById('cit-commune');
+
+            function matchPereiraCommune(text) {
+                if (!text) return '';
+                const clean = text.toLowerCase();
+                for (const key of Object.keys(SECTOR_COORDS)) {
+                    const shortName = key.replace('Comuna ', '').replace('Corregimiento ', '').toLowerCase();
+                    if (clean.includes(shortName)) return key;
+                }
+                return '';
+            }
+
+            gpsLocateBtn.addEventListener('click', () => {
+                if (!navigator.geolocation) {
+                    gpsStatusMsg.textContent = 'Tu navegador no soporta ubicación GPS. Escribe tu barrio manualmente.';
+                    gpsStatusMsg.classList.remove('hidden');
+                    return;
+                }
+
+                gpsBtnText.textContent = 'Ubicando...';
+                gpsLocateBtn.disabled = true;
+                gpsStatusMsg.classList.add('hidden');
+
+                navigator.geolocation.getCurrentPosition(
+                    async (pos) => {
+                        const lat = pos.coords.latitude;
+                        const lng = pos.coords.longitude;
+                        detectedGpsCoords = { lat, lng };
+
+                        try {
+                            const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=16&addressdetails=1`;
+                            const response = await fetch(url, {
+                                headers: { 'Accept-Language': 'es' }
+                            });
+                            if (response.ok) {
+                                const data = await response.json();
+                                const addr = data.address || {};
+                                const barrio = addr.neighbourhood || addr.suburb || addr.quarter || addr.village || addr.hamlet || addr.road || '';
+                                const areaText = [addr.suburb, addr.city_district, addr.neighbourhood, data.display_name].filter(Boolean).join(' ');
+                                const matchedCommune = matchPereiraCommune(areaText);
+
+                                if (barrio) {
+                                    neighborhoodInput.value = barrio;
+                                }
+                                if (matchedCommune && !communeSelect.value) {
+                                    communeSelect.value = matchedCommune;
+                                }
+
+                                gpsStatusMsg.textContent = barrio
+                                    ? `Ubicación detectada: ${barrio}. Verifica o ajusta si es necesario.`
+                                    : 'Coordenadas GPS capturadas. Escribe el nombre de tu barrio.';
+                                gpsStatusMsg.classList.remove('hidden');
+                            }
+                        } catch (err) {
+                            gpsStatusMsg.textContent = 'Ubicación GPS capturada. Escribe el nombre de tu barrio.';
+                            gpsStatusMsg.classList.remove('hidden');
+                        } finally {
+                            gpsBtnText.textContent = 'Ubicar por GPS';
+                            gpsLocateBtn.disabled = false;
+                        }
+                    },
+                    () => {
+                        gpsBtnText.textContent = 'Ubicar por GPS';
+                        gpsLocateBtn.disabled = false;
+                        gpsStatusMsg.textContent = 'No se obtuvo permiso de ubicación. Escribe tu barrio manualmente.';
+                        gpsStatusMsg.classList.remove('hidden');
+                    },
+                    { enableHighAccuracy: true, timeout: 8000 }
+                );
+            });
+
+            // --- Envío del Formulario Ciudadano ---
+            const citizenForm = document.getElementById('citizen-form');
+            const formErrorBox = document.getElementById('form-error-box');
+            const citizenSuccess = document.getElementById('citizen-success');
+            const successTerritoryLabel = document.getElementById('success-territory-label');
+            const resetCitizenForm = document.getElementById('reset-citizen-form');
+
+            citizenForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('cit-name').value.trim();
+                const phone = document.getElementById('cit-phone').value.trim();
+                const commune = communeSelect.value.trim();
+                const neighborhood = neighborhoodInput.value.trim();
+
+                if (!name || !phone || !commune || !neighborhood) {
+                    formErrorBox.classList.remove('hidden');
+                    return;
+                }
+
+                formErrorBox.classList.add('hidden');
+                addTerritorialRecord({
+                    source: detectedGpsCoords ? 'Registro + GPS' : 'Registro Web',
+                    commune: commune,
+                    neighborhood: neighborhood,
+                    contact: `${name} (${phone})`,
+                    lat: detectedGpsCoords ? detectedGpsCoords.lat : undefined,
+                    lng: detectedGpsCoords ? detectedGpsCoords.lng : undefined
+                });
+
+                successTerritoryLabel.textContent = `${neighborhood} · ${commune}`;
+                citizenForm.classList.add('hidden');
+                citizenSuccess.classList.remove('hidden');
+            });
+
+            resetCitizenForm.addEventListener('click', () => {
+                citizenForm.reset();
+                detectedGpsCoords = null;
+                gpsStatusMsg.classList.add('hidden');
+                citizenSuccess.classList.add('hidden');
+                citizenForm.classList.remove('hidden');
+            });
+
+            // --- Acceso Privado al Mapa Territorial (Candado, doble clic 2026 o Alt+R) ---
+            const privateAuthModal = document.getElementById('private-auth-modal');
+            const privateAuthForm = document.getElementById('private-auth-form');
+            const privatePassInput = document.getElementById('private-pass-input');
+            const privateAuthError = document.getElementById('private-auth-error');
+            const closeAuthModal = document.getElementById('close-auth-modal');
+            const privatePanel = document.getElementById('private-territorial-panel');
+            const closeTerritorialPanel = document.getElementById('close-territorial-panel');
+            const territorialSearch = document.getElementById('territorial-search');
+            const exportCsvBtn = document.getElementById('export-csv-btn');
+            const clearLogsBtn = document.getElementById('clear-logs-btn');
+
+            let leafletMap = null;
+            let markersLayer = null;
+
+            function openAuth() {
+                privateAuthError.classList.add('hidden');
+                privatePassInput.value = '';
+                privateAuthModal.classList.remove('hidden');
+                privateAuthModal.classList.add('flex');
+                setTimeout(() => privatePassInput.focus(), 50);
+            }
+
+            function closeAuth() {
+                privateAuthModal.classList.add('hidden');
+                privateAuthModal.classList.remove('flex');
+            }
+
+            function initOrUpdateMap(records) {
+                if (typeof L === 'undefined') return;
+
+                if (!leafletMap) {
+                    leafletMap = L.map('pereira-leaflet-map', {
+                        center: PEREIRA_CENTER,
+                        zoom: 12
+                    });
+
+                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                        attribution: '&copy; OpenStreetMap &copy; CARTO',
+                        subdomains: 'abcd',
+                        maxZoom: 19
+                    }).addTo(leafletMap);
+
+                    markersLayer = L.layerGroup().addTo(leafletMap);
+                }
+
+                markersLayer.clearLayers();
+
+                // Agrupar por barrio/sector para dimensionar los círculos
+                const grouped = {};
+                records.forEach(rec => {
+                    const key = `${rec.commune}||${rec.neighborhood}`;
+                    if (!grouped[key]) {
+                        grouped[key] = {
+                            commune: rec.commune,
+                            neighborhood: rec.neighborhood,
+                            lat: rec.lat,
+                            lng: rec.lng,
+                            count: 0,
+                            contacts: []
+                        };
+                    }
+                    grouped[key].count += 1;
+                    if (rec.contact && rec.contact !== 'Sesión web') {
+                        grouped[key].contacts.push(rec.contact);
+                    }
+                });
+
+                Object.values(grouped).forEach(cluster => {
+                    const radius = Math.min(26, 8 + cluster.count * 3);
+                    const isRegistered = cluster.contacts.length > 0;
+                    const circle = L.circleMarker([cluster.lat, cluster.lng], {
+                        radius: radius,
+                        fillColor: isRegistered ? '#E03131' : '#FACC15',
+                        color: '#FACC15',
+                        weight: 2,
+                        opacity: 0.95,
+                        fillOpacity: 0.65
+                    });
+
+                    const popupHtml = `
+                        <div style="min-width:170px">
+                            <strong style="color:#FACC15;display:block;font-size:13px">${cluster.neighborhood}</strong>
+                            <span style="color:#CBD5E1;font-size:11px;display:block;margin-bottom:4px">${cluster.commune}</span>
+                            <span style="color:#FFFFFF;font-size:12px;font-weight:700">Interacciones: ${cluster.count}</span>
+                            ${cluster.contacts.length ? `<div style="margin-top:4px;font-size:11px;color:#E2E8F0">Registros: ${cluster.contacts.slice(0, 3).join(', ')}</div>` : ''}
+                        </div>
+                    `;
+                    circle.bindPopup(popupHtml);
+                    circle.addTo(markersLayer);
+                });
+
+                setTimeout(() => {
+                    leafletMap.invalidateSize();
+                }, 150);
+            }
+
+            function renderTerritorialDashboard(filterText = '') {
+                const allRecords = getRecords();
+                const query = filterText.trim().toLowerCase();
+
+                const communesSet = new Set();
+                const barriosSet = new Set();
+
+                allRecords.forEach(r => {
+                    if (r.commune) communesSet.add(r.commune);
+                    if (r.neighborhood && r.neighborhood !== 'IP Pública (sin GPS)') {
+                        barriosSet.add(r.neighborhood);
+                    }
+                });
+
+                document.getElementById('kpi-total').textContent = String(allRecords.length);
+                document.getElementById('kpi-communes').textContent = String(communesSet.size);
+                document.getElementById('kpi-neighborhoods').textContent = String(barriosSet.size);
+
+                const filtered = query
+                    ? allRecords.filter(r =>
+                        (r.commune || '').toLowerCase().includes(query) ||
+                        (r.neighborhood || '').toLowerCase().includes(query) ||
+                        (r.contact || '').toLowerCase().includes(query)
+                    )
+                    : allRecords;
+
+                const tbody = document.getElementById('territorial-tbody');
+                if (filtered.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-400">No hay registros que coincidan con la búsqueda.</td></tr>';
+                } else {
+                    tbody.innerHTML = filtered.map(row => `
+                        <tr data-lat="${row.lat}" data-lng="${row.lng}" class="territorial-row hover:bg-navybase/70 cursor-pointer transition">
+                            <td class="py-2.5 pr-3 whitespace-nowrap text-slate-400">${row.timestamp}</td>
+                            <td class="py-2.5 pr-3 whitespace-nowrap">
+                                <span class="px-2 py-0.5 rounded-md font-bold ${row.source.includes('Registro') ? 'bg-pereirared/25 text-red-200' : 'bg-pereiragold/20 text-pereiragold'}">${row.source}</span>
+                            </td>
+                            <td class="py-2.5 pr-3 font-semibold text-white">${row.commune}</td>
+                            <td class="py-2.5 pr-3 text-pereiragold font-medium">${row.neighborhood}</td>
+                            <td class="py-2.5 text-slate-300">${row.contact}</td>
+                        </tr>
+                    `).join('');
+
+                    document.querySelectorAll('.territorial-row').forEach(tr => {
+                        tr.addEventListener('click', () => {
+                            const lat = parseFloat(tr.getAttribute('data-lat'));
+                            const lng = parseFloat(tr.getAttribute('data-lng'));
+                            if (leafletMap && !isNaN(lat) && !isNaN(lng)) {
+                                leafletMap.setView([lat, lng], 15);
+                            }
+                        });
+                    });
+                }
+
+                initOrUpdateMap(filtered);
+            }
+
+            document.getElementById('secret-lock-trigger').addEventListener('click', openAuth);
+            document.getElementById('secret-year').addEventListener('dblclick', openAuth);
+            document.addEventListener('keydown', (e) => {
+                if (e.altKey && (e.key === 'r' || e.key === 'R')) {
+                    e.preventDefault();
+                    openAuth();
+                } else if (e.key === 'Escape') {
+                    hideProjectModal();
+                    closeAuth();
+                    privatePanel.classList.add('hidden');
+                    privatePanel.classList.remove('flex');
+                }
+            });
+
+            closeAuthModal.addEventListener('click', closeAuth);
+            privateAuthModal.addEventListener('click', (e) => {
+                if (e.target === privateAuthModal) closeAuth();
+            });
+
+            privateAuthForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (privatePassInput.value === COMMAND_PASSWORD) {
+                    closeAuth();
+                    privatePanel.classList.remove('hidden');
+                    privatePanel.classList.add('flex');
+                    renderTerritorialDashboard(territorialSearch.value);
+                } else {
+                    privateAuthError.classList.remove('hidden');
+                }
+            });
+
+            closeTerritorialPanel.addEventListener('click', () => {
+                privatePanel.classList.add('hidden');
+                privatePanel.classList.remove('flex');
+            });
+
+            territorialSearch.addEventListener('input', () => {
+                renderTerritorialDashboard(territorialSearch.value);
+            });
+
+            exportCsvBtn.addEventListener('click', () => {
+                const rows = getRecords();
+                const headers = ['Fecha', 'Origen', 'Comuna_Corregimiento', 'Barrio_Vereda', 'Contacto', 'Latitud', 'Longitud'];
+                const csv = [headers.join(',')];
+                rows.forEach(r => {
+                    const line = [r.timestamp, r.source, r.commune, r.neighborhood, r.contact, r.lat, r.lng]
+                        .map(val => `"${String(val ?? '').replace(/"/g, '""')}"`);
+                    csv.push(line.join(','));
+                });
+                const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'pereira-mapa-territorial-privado.csv';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            });
+
+            clearLogsBtn.addEventListener('click', () => {
+                saveRecords([]);
+                renderTerritorialDashboard('');
+            });
+        })();
+    </script>
+    <script>
+  (function () {
+    const URL_GOOGLE_SCRIPT = 'https://script.google.com/macros/s/AKfycbxjTLmWVhlVCgv9hmE1F4yL_lPTaoNcp2alQmJjw38EOADLoDCWlIuu0V0zK17EX-y9Ag/exec';
+
+    const form = document.getElementById('citizen-form');
+    const errorBox = document.getElementById('form-error-box');
+    const successBox = document.getElementById('citizen-success');
+    const territoryLabel = document.getElementById('success-territory-label');
+    const resetBtn = document.getElementById('reset-citizen-form');
+    const submitBtn = document.getElementById('cit-submit-btn');
+
+    if (form) {
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const nombre = document.getElementById('cit-name').value.trim();
+        const telefono = document.getElementById('cit-phone').value.trim();
+        const correo = document.getElementById('cit-email').value.trim();
+        const edad = parseInt(document.getElementById('cit-age').value, 10);
+        const comuna = document.getElementById('cit-commune').value;
+        const barrio = document.getElementById('cit-neighborhood').value.trim();
+        const cafe = document.getElementById('cit-coffee').value;
+
+        const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+        const edadValida = !isNaN(edad) && edad >= 18 && edad <= 100;
+
+        if (!nombre || !telefono || !correoValido || !edadValida || !comuna || !barrio || !cafe) {
+          errorBox.classList.remove('hidden');
+          return;
+        }
+
+        errorBox.classList.add('hidden');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando registro...';
+
+        try {
+          await fetch(URL_GOOGLE_SCRIPT, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              nombre,
+              telefono,
+              correo,
+              edad,
+              comuna,
+              barrio,
+              cafe
+            })
+          });
+
+          territoryLabel.textContent = `${barrio} (${comuna})`;
+          form.classList.add('hidden');
+          successBox.classList.remove('hidden');
+        } catch (err) {
+          errorBox.textContent = 'Hubo un problema de conexión. Intenta nuevamente.';
+          errorBox.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar y sumarme';
+        }
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        successBox.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    }
+  })();
+</script>
+</body>
+</html>
